@@ -13,10 +13,10 @@
     No objects are returned to the pipeline.
 .NOTES
     This script is part of the Application Delivery Assistant. Copyright (C) Iotana. Licensed under the Apache License 2.0.
-    Version         : 6.8.0
+    Version         : 6.11.2
     Author          : Imraan Iotana
     Creation Date   : July 2026
-    Last Update     : September 2026
+    Last Update     : October 2026
 #>
 ####################################################################################################
 function Import-SubTabDSLManagementSearch {
@@ -35,7 +35,7 @@ function Import-SubTabDSLManagementSearch {
         [System.Collections.Hashtable]$TabProperties = @{
             ParentTabControl    = $ParentTabControl
             Title               = 'DSL SEARCH'
-            Version             = '6.8.0'
+            Version             = '6.11.2'
             BackGroundColor     = 'SteelBlue'
         }
         # Set the main color for the GroupBoxes in this sub-tab
