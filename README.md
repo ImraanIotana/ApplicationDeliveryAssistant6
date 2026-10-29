@@ -3,7 +3,7 @@ Application Delivery Assistant version 6 - Copyright (C) Iotana. Licensed under 
 
 **Application Delivery Assistant** takes the repetitive administration out of application packaging.
 - Create an Application Intake and fill in the Word documentation automatically
-- Generate AppLocker files, MSI/ISS/INNO helper files and ICO icons
+- Generate AppLocker files, MSI/ISS/INNO helper files and ICO icons, and read MSI properties
 - Export shortcuts, compare files and folders, and view CSV files
 - Search, manage and correct application folders in the DSL
 
@@ -14,6 +14,12 @@ Getting started
 2. Extract it to a folder that you can write to, for example %LOCALAPPDATA%\Programs\Application Delivery Assistant. Avoid Program Files.
 3. Double-click Start Application.cmd.
 4. Optional: install the application in a folder of your choice with the Install Application to Folder action on the SETTINGS tab, Maintenance box, and create your own Start Menu or Desktop shortcut with the Create Startmenu Shortcut or Create Desktop Shortcut actions.
+
+Version 6.12.0  
+October 2026
+- Tools - General: Added a new "Get MSI properties" GroupBox as the first GroupBox from the top, with an MSI file field (browse, paste, open and clear), a Get Properties button and a Copy GUID button. Get Properties writes the properties of the MSI file to the console: the key properties first (product name, version, manufacturer, ProductCode, UpgradeCode, PackageCode and platform), then the Summary Information and all other properties. Copy GUID copies the ProductCode, including the curly braces, to the clipboard. The MSI is opened read-only and is not installed or changed. Signed MSI files work the same way as unsigned ones.
+- Tools - General: Added the Get-MSIProperty function (Utility.MSI.psm1), which returns the properties of an MSI file as objects, so other features can reuse it.
+- General: Updated startup, Tools tab, Tools - General sub-tab and touched function metadata to Version 6.12.0.
 
 Version 6.11.2  
 October 2026

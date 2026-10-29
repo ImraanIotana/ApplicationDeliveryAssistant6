@@ -13,7 +13,7 @@
     No objects are returned to the pipeline.
 .NOTES
     This script is part of the Application Delivery Assistant. Copyright (C) Iotana. Licensed under the Apache License 2.0.
-    Version         : 6.10.3
+    Version         : 6.12.0
     Author          : Imraan Iotana
     Creation Date   : October 2026
     Last Update     : October 2026
@@ -35,7 +35,7 @@ function Import-SubTabPackaging {
         [System.Collections.Hashtable]$TabProperties = @{
             ParentTabControl    = $ParentTabControl
             Title               = 'GENERAL'
-            Version             = '6.10.3'
+            Version             = '6.12.0'
             BackGroundColor     = 'DarkBlue'
         }
         # Set the main color for the GroupBoxes in this sub-tab
@@ -47,7 +47,8 @@ function Import-SubTabPackaging {
 
         # EXECUTION - FEATURES
         # Import the Features and store the returned GroupBoxes in variables to be used as the GroupBoxAbove parameter for the next Feature
-        $MSISetupGroupBox = Import-FeatureMSISetup -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor
+        $MSIPropertiesGroupBox = Import-FeatureMSIProperties -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor
+        $MSISetupGroupBox = Import-FeatureMSISetup -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor -GroupBoxAbove $MSIPropertiesGroupBox
         $ISSSetupGroupBox = Import-FeatureISSSetup -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor -GroupBoxAbove $MSISetupGroupBox
         $INNOSetupGroupBox = Import-FeatureINNOSetup -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor -GroupBoxAbove $ISSSetupGroupBox
         $ShortcutExportGroupBox = Import-FeatureShortcutExport -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor -GroupBoxAbove $INNOSetupGroupBox
