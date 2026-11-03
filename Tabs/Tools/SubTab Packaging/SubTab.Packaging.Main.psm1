@@ -13,10 +13,10 @@
     No objects are returned to the pipeline.
 .NOTES
     This script is part of the Application Delivery Assistant. Copyright (C) Iotana. Licensed under the Apache License 2.0.
-    Version         : 6.12.0
+    Version         : 6.12.1
     Author          : Imraan Iotana
     Creation Date   : October 2026
-    Last Update     : October 2026
+    Last Update     : November 2026
 #>
 ####################################################################################################
 function Import-SubTabPackaging {
@@ -35,7 +35,7 @@ function Import-SubTabPackaging {
         [System.Collections.Hashtable]$TabProperties = @{
             ParentTabControl    = $ParentTabControl
             Title               = 'GENERAL'
-            Version             = '6.12.0'
+            Version             = '6.12.1'
             BackGroundColor     = 'DarkBlue'
         }
         # Set the main color for the GroupBoxes in this sub-tab

@@ -35,7 +35,8 @@ param (
     [Parameter(Mandatory=$true)][System.String]$StagedRoot,
     [Parameter(Mandatory=$true)][System.String]$InstallFolder,
     [Parameter(Mandatory=$true)][System.String]$NewVersion,
-    [Parameter(Mandatory=$false)][System.String]$ReadyFile = ''
+    [Parameter(Mandatory=$false)][System.String]$ReadyFile = '',
+    [Parameter(Mandatory=$false)][switch]$StartAfterUpdate
 )
 $ErrorActionPreference = 'Stop'
 # Tell the application that this helper has started, so the application knows it is safe to close
@@ -64,17 +65,23 @@ try {
 catch {
     Write-Host "The update failed: $($_.Exception.Message)" -ForegroundColor Red
     Write-Host 'The previous version is unchanged or has been restored.'
-    Read-Host 'Press Enter to start the application'
+    if ($StartAfterUpdate) { Read-Host 'Press Enter to start the application' } else { Read-Host 'Press Enter to close this window' }
 }
 finally {
     Remove-Item -LiteralPath $StagingFolder -Recurse -Force -ErrorAction SilentlyContinue
 }
-$Launcher = Join-Path -Path $InstallFolder -ChildPath 'Start Application.cmd'
-if (Test-Path -LiteralPath $Launcher -PathType Leaf) {
-    Start-Process -FilePath $Launcher -WorkingDirectory $InstallFolder
+if ($StartAfterUpdate) {
+    $Launcher = Join-Path -Path $InstallFolder -ChildPath 'Start Application.cmd'
+    if (Test-Path -LiteralPath $Launcher -PathType Leaf) {
+        Start-Process -FilePath $Launcher -WorkingDirectory $InstallFolder
+    }
+    else {
+        Start-Process -FilePath 'powershell.exe' -ArgumentList @('-ExecutionPolicy','Bypass','-File',('"' + (Join-Path -Path $InstallFolder -ChildPath 'StartAssistant.ps1') + '"')) -WorkingDirectory $InstallFolder
+    }
 }
 else {
-    Start-Process -FilePath 'powershell.exe' -ArgumentList @('-ExecutionPolicy','Bypass','-File',('"' + (Join-Path -Path $InstallFolder -ChildPath 'StartAssistant.ps1') + '"')) -WorkingDirectory $InstallFolder
+    Write-Host 'The application was not started. Start it with Start Application.cmd when you are ready.'
+    Start-Sleep -Seconds 10
 }
 '@
 
@@ -269,7 +276,8 @@ function Invoke-ApplicationUpdateCheck {
     Refuses development copies (a folder with a .git folder) and folders that cannot be written to. Downloads the
     ZIP file to a temporary folder, extracts it, checks that it is a newer, complete application with scripts that
     parse without errors, and starts a helper script. After confirmation the application closes, the helper
-    replaces the application folder (keeping '<Folder>.previous') and starts the application again. The application
+    replaces the application folder (keeping '<Folder>.previous') and starts the application again, unless the user
+    chose to update without starting it (the No button of the confirmation). The application
     only closes after the helper script has confirmed that it is running. If the helper cannot be started (it is
     tried twice), the application stays open and nothing is changed.
 .EXAMPLE
@@ -280,10 +288,10 @@ function Invoke-ApplicationUpdateCheck {
     No objects are returned to the pipeline.
 .NOTES
     This script is part of the Application Delivery Assistant. Copyright (C) Iotana. Licensed under the Apache License 2.0.
-    Version         : 6.9.5
+    Version         : 6.12.2
     Author          : Imraan Iotana
     Creation Date   : October 2026
-    Last Update     : October 2026
+    Last Update     : November 2026
 #>
 ####################################################################################################
 function Install-ApplicationUpdate {
@@ -379,11 +387,14 @@ function Install-ApplicationUpdate {
         }
 
         # CONFIRMATION
-        [System.String]$Body = "Version $NewVersion is ready to install.`n`nThe application closes now, is replaced in:`n$InstallFolder`n`nand starts again. The current version is kept in '$([System.IO.Path]::GetFileName($InstallFolder)).previous'. Settings and Customer Templates are not affected.`n`nWould you like to UPDATE now?"
-        if (-not (Get-UserConfirmation -Title 'Install Update' -Body $Body)) {
+        # Yes updates and starts the application again, No updates without starting it, Cancel stops the update
+        [System.String]$Body = "Version $NewVersion is ready to install.`n`nThe application closes now and is replaced in:`n$InstallFolder`n`nThe current version is kept in '$([System.IO.Path]::GetFileName($InstallFolder)).previous'. Settings and Customer Templates are not affected.`n`nYES`t: Update and start the application again`nNO`t: Update only, do not start the application`nCANCEL`t: Do not update"
+        [System.Windows.Forms.DialogResult]$UpdateChoice = [System.Windows.Forms.MessageBox]::Show($Body,'Install Update',[System.Windows.Forms.MessageBoxButtons]::YesNoCancel,[System.Windows.Forms.MessageBoxIcon]::Question)
+        if (($UpdateChoice -ne [System.Windows.Forms.DialogResult]::Yes) -and ($UpdateChoice -ne [System.Windows.Forms.DialogResult]::No)) {
             Write-Line 'The update was cancelled.' -Type Info
             return
         }
+        [System.Boolean]$StartAfterUpdate = ($UpdateChoice -eq [System.Windows.Forms.DialogResult]::Yes)
 
         # EXECUTION - HAND OVER TO THE HELPER SCRIPT
         [System.String]$HelperPath = Join-Path -Path $WorkFolder -ChildPath 'Apply-Update.ps1'
@@ -406,6 +417,7 @@ function Install-ApplicationUpdate {
             '-NewVersion',[System.String]$NewVersion,
             '-ReadyFile',('"' + $ReadyFile + '"')
         )
+        if ($StartAfterUpdate) { $ArgumentList += '-StartAfterUpdate' }
         # The application only closes when the helper is really running. A helper that stops during startup is started once more.
         [System.Boolean]$HelperRunning = $false
         [System.String]$HelperProblem = ''
@@ -432,7 +444,8 @@ function Install-ApplicationUpdate {
             return
         }
         $HandedOver = $true
-        Write-Line "The update to version $NewVersion has started. The application closes now and starts again when the update is finished." -Type Success
+        [System.String]$FinishText = if ($StartAfterUpdate) { 'starts again when the update is finished' } else { 'is not started afterwards' }
+        Write-Line "The update to version $NewVersion has started. The application closes now and $FinishText." -Type Success
 
         # POST-EXECUTION - CLOSE THE APPLICATION
         if (($null -ne $Global:MainForm) -and (-not $Global:MainForm.IsDisposed)) {

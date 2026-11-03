@@ -15,6 +15,17 @@ Getting started
 3. Double-click Start Application.cmd.
 4. Optional: install the application in a folder of your choice with the Install Application to Folder action on the SETTINGS tab, Maintenance box, and create your own Start Menu or Desktop shortcut with the Create Startmenu Shortcut or Create Desktop Shortcut actions.
 
+Version 6.12.2  
+November 2026
+- Settings - Maintenance: The Install Update confirmation now has three choices: Yes updates and starts the application again (as before), No updates without starting the application afterwards, and Cancel does not update. With No, the update window shows that the application was not started and closes itself after 10 seconds; start the application with Start Application.cmd when you are ready.
+- General: Updated startup and touched function metadata to Version 6.12.2.
+
+Version 6.12.1  
+November 2026
+- Tools - General: Added an MSI Report button to the "Get MSI properties" GroupBox. It saves the properties of the selected MSI file in a text file, MSI-Report_<MSI file name>.txt, in the output folder (like the IP Report of Ping Computers) and opens the output folder. The report contains the key properties, the Summary Information and all other properties. An existing report of the same MSI file is replaced.
+- Tools - General: Get Properties and MSI Report now share one function (Get-MSIPropertyOverview), so the console output and the report always show the same content.
+- General: Updated startup, Tools tab, Tools - General sub-tab and touched function metadata to Version 6.12.1.
+
 Version 6.12.0  
 October 2026
 - Tools - General: Added a new "Get MSI properties" GroupBox as the first GroupBox from the top, with an MSI file field (browse, paste, open and clear), a Get Properties button and a Copy GUID button. Get Properties writes the properties of the MSI file to the console: the key properties first (product name, version, manufacturer, ProductCode, UpgradeCode, PackageCode and platform), then the Summary Information and all other properties. Copy GUID copies the ProductCode, including the curly braces, to the clipboard. The MSI is opened read-only and is not installed or changed. Signed MSI files work the same way as unsigned ones.
