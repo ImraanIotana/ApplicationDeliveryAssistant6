@@ -13,10 +13,10 @@
     No objects are returned to the pipeline.
 .NOTES
     This script is part of the Application Delivery Assistant. Copyright (C) Iotana. Licensed under the Apache License 2.0.
-    Version         : 6.11.1
+    Version         : 6.12.3
     Author          : Imraan Iotana
     Creation Date   : May 2026
-    Last Update     : October 2026
+    Last Update     : November 2026
 #>
 ####################################################################################################
 function Import-SubTabToolsOther {
@@ -35,7 +35,7 @@ function Import-SubTabToolsOther {
         [System.Collections.Hashtable]$TabProperties = @{
             ParentTabControl    = $ParentTabControl
             Title               = 'OTHER'
-            Version             = '6.11.1'
+            Version             = '6.12.3'
             BackGroundColor     = '#2F6F6D'
         }
         # Set the main color for the GroupBoxes in this sub-tab
@@ -48,7 +48,8 @@ function Import-SubTabToolsOther {
         # EXECUTION - FEATURES
         # Import the Features and store the returned GroupBoxes in variables to be used as the GroupBoxAbove parameter for the next Feature
         $PingComputersGroupBox = Import-FeaturePingComputer -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor
-        $FilePropertiesGroupBox = Import-FeatureFileProperties -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor -GroupBoxAbove $PingComputersGroupBox
+        $ShowCsvGroupBox = Import-FeatureShowCsvFileGridView -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor -GroupBoxAbove $PingComputersGroupBox
+        $FilePropertiesGroupBox = Import-FeatureFileProperties -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor -GroupBoxAbove $ShowCsvGroupBox
         $CompareFilesGroupBox = Import-FeatureCompareFiles -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor -GroupBoxAbove $FilePropertiesGroupBox
         $FolderPropertiesGroupBox = Import-FeatureFolderProperties -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor -GroupBoxAbove $CompareFilesGroupBox
         $null = Import-FeatureCompareFolders -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor -GroupBoxAbove $FolderPropertiesGroupBox

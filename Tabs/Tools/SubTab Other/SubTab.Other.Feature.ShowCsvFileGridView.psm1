@@ -1,7 +1,7 @@
 ####################################################################################################
 <#
 .SYNOPSIS
-    Imports the CSV file GridView feature into the General sub-tab.
+    Imports the CSV file GridView feature into the Other sub-tab.
 .DESCRIPTION
     Creates a GroupBox for selecting any CSV file and displaying its content in a sortable grid window.
 .EXAMPLE
@@ -14,10 +14,10 @@
     [System.Windows.Forms.GroupBox]
 .NOTES
     This script is part of the Application Delivery Assistant. Copyright (C) Iotana. Licensed under the Apache License 2.0.
-    Version         : 6.10.3
+    Version         : 6.12.3
     Author          : Imraan Iotana
     Creation Date   : August 2026
-    Last Update     : October 2026
+    Last Update     : November 2026
 #>
 ####################################################################################################
 function Import-FeatureShowCsvFileGridView {
@@ -44,7 +44,7 @@ function Import-FeatureShowCsvFileGridView {
             ParentTabPage   = $ParentTabPage
             Title           = 'SHOW CSV FILE'
             Color           = $Color
-            NumberOfRows    = 2
+            NumberOfRows    = 1.9
             GroupBoxAbove   = $GroupBoxAbove
         }
 

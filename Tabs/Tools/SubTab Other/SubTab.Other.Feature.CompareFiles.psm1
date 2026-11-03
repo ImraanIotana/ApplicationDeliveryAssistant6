@@ -44,7 +44,7 @@ function Import-FeatureCompareFiles {
             ParentTabPage   = $ParentTabPage
             Title           = 'COMPARE FILES'
             Color           = $Color
-            NumberOfRows    = 3
+            NumberOfRows    = 2.8
             GroupBoxAbove   = $GroupBoxAbove
         }
 

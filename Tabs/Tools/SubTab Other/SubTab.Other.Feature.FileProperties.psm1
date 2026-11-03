@@ -44,7 +44,7 @@ function Import-FeatureFileProperties {
             ParentTabPage   = $ParentTabPage
             Title           = 'FILE PROPERTIES'
             Color           = $Color
-            NumberOfRows    = 2
+            NumberOfRows    = 1.9
             GroupBoxAbove   = $GroupBoxAbove
         }
 

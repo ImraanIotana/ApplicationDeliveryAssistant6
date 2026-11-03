@@ -44,7 +44,7 @@ function Import-FeaturePingComputer {
             ParentTabPage   = $ParentTabPage
             Title           = 'PING COMPUTERS'
             Color           = $Color
-            NumberOfRows    = 4
+            NumberOfRows    = 3.75
             GroupBoxAbove   = $GroupBoxAbove
         }
 

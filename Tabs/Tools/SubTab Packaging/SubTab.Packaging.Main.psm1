@@ -13,7 +13,7 @@
     No objects are returned to the pipeline.
 .NOTES
     This script is part of the Application Delivery Assistant. Copyright (C) Iotana. Licensed under the Apache License 2.0.
-    Version         : 6.12.1
+    Version         : 6.12.3
     Author          : Imraan Iotana
     Creation Date   : October 2026
     Last Update     : November 2026
@@ -35,7 +35,7 @@ function Import-SubTabPackaging {
         [System.Collections.Hashtable]$TabProperties = @{
             ParentTabControl    = $ParentTabControl
             Title               = 'GENERAL'
-            Version             = '6.12.1'
+            Version             = '6.12.3'
             BackGroundColor     = 'DarkBlue'
         }
         # Set the main color for the GroupBoxes in this sub-tab
@@ -52,8 +52,7 @@ function Import-SubTabPackaging {
         $ISSSetupGroupBox = Import-FeatureISSSetup -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor -GroupBoxAbove $MSISetupGroupBox
         $INNOSetupGroupBox = Import-FeatureINNOSetup -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor -GroupBoxAbove $ISSSetupGroupBox
         $ShortcutExportGroupBox = Import-FeatureShortcutExport -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor -GroupBoxAbove $INNOSetupGroupBox
-        $ConvertImageToIconGroupBox = Import-FeatureConvertImageToIcon -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor -GroupBoxAbove $ShortcutExportGroupBox
-        $null = Import-FeatureShowCsvFileGridView -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor -GroupBoxAbove $ConvertImageToIconGroupBox
+        $null = Import-FeatureConvertImageToIcon -InputObject $InputObject -ParentTabPage $ParentTabPage -Color $MainColor -GroupBoxAbove $ShortcutExportGroupBox
     }
     catch {
         Write-ErrorReport -ErrorRecord $_

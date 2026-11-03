@@ -15,6 +15,12 @@ Getting started
 3. Double-click Start Application.cmd.
 4. Optional: install the application in a folder of your choice with the Install Application to Folder action on the SETTINGS tab, Maintenance box, and create your own Start Menu or Desktop shortcut with the Create Startmenu Shortcut or Create Desktop Shortcut actions.
 
+Version 6.12.3  
+November 2026
+- Tools - Other: Moved the SHOW CSV FILE box from the General sub-tab to the Other sub-tab, as the second box (below Ping Computers). The path you selected earlier is kept, because the box already used its own setting. The General sub-tab now has more room.
+- Tools - Other: Made the boxes of the Other sub-tab a little lower (Ping Computers, File Properties, Compare Files, Folder Properties and Compare Folders), so that the extra box fits on the sub-tab. Their content is unchanged.
+- General: Updated startup, Tools tab, Tools - General and Tools - Other sub-tabs and touched function metadata to Version 6.12.3.
+
 Version 6.12.2  
 November 2026
 - Settings - Maintenance: The Install Update confirmation now has three choices: Yes updates and starts the application again (as before), No updates without starting the application afterwards, and Cancel does not update. With No, the update window shows that the application was not started and closes itself after 10 seconds; start the application with Start Application.cmd when you are ready.
