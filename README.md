@@ -1,3 +1,5 @@
+<img src="Assets/iotana-logo.png" alt="Iotana" width="72">
+
 # Application Delivery Assistant 6
 Application Delivery Assistant version 6 - Copyright (C) Iotana. Licensed under the Apache License 2.0.
 
